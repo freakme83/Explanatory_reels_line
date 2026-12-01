@@ -87,6 +87,8 @@ Ses: `voice_id` "Turkish Onur" (`creative_list_voices` araması "Onur", kategori
 2 varyasyon/tur, 680 kredi/varyasyon.
 
 ## Ses
+Kart/bardak/altın olaylarının ritmik hareketi + kare hassasiyetinde sesleri, `docs/yaratici-ilkeler.md` §8'deki
+"mekanizmadan doğan tatmin edici hareket" **hipotezinin** örneğidir (izleyici tutmaya etkisi ölçülmedi).
 Yalnızca CC0 (`audio/library/`): Kenney Impact/Interface/RPG + Meta naylon gitar. 120 olay; kart oturuşları, servisler,
 altın dönüşleri, yığına düşüşler ve pencere yanışları görüntünün kendi olay modellerinden hesaplanır (ses tam o kareye
 oturur). Miks: efekt veriyolu dış sesin ~12,6 LU altında, ducking 2,5 dB, +1 dB sabit ana kazanç → −19,2 LUFS, tepe −1,0 dBFS.

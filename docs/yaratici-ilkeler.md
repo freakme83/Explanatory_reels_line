@@ -70,7 +70,34 @@ soruları verir. Örnekler filme özgüdür; kopyalanmaz, akıl yürütmesi taş
   Bakiye). Okunurluk için koyu şerit tercih edildi; konturlu yazı yoğun dokuda okunmadı.
 - Ekrana "yaklaşık / ortalama / mali yıl" gibi şerhler yazılmaz; bunlar caption'a gider (kullanıcı tercihi).
 
+## 8. Mekanizmadan doğan tatmin edici hareket — *yaratıcı hipotez*
+
+**Durum: doğrulanmadı.** Bakiye yayında güçlü metrikler aldı (kullanıcı gözlemi), ancak bunun ne kadarının bu öğeden
+geldiği bağımsız olarak ölçülmedi. Kural değil; konu elverdiğinde değerlendirilecek bir fırsat.
+
+**Hipotez:** Anlatılan mekanizmanın doğasından gelen ritmik, düzenli ve duyusal olarak tatmin edici hareket
+("oddly satisfying"), bilgi aktarımının yanında **bağımsız bir izleme motivasyonu** yaratabilir: izleyici bilgiyi
+henüz kavramadan da izlemeye devam eder.
+
+- **Bakiye'deki örnek:** gökten kartların yağıp sütunun tepesine oturması ve dönerek bardağa dönüşmesi; alttaki bardağın
+  yeşille dolup düşmesi ve sütunun yerçekimiyle bir sıra inmesi; altın bardakların yığınlara inmesi; pencerelerin
+  birer birer yanması. Her olay kendi kısa sesiyle (tık, damla, çınlama, porselen, tıkırtı) **tam o karede** duyulur.
+- **Neden işe yaramış olabilir (gözlem, ölçüm değil):** hareket bilgi taşıyor (sistemin kendisi), çok sayıda küçük
+  ve öngörülebilir olay var ama dizilişleri tohumlu olarak hafif düzensiz, ses ve görüntü kare hassasiyetinde eşleşiyor.
+- **Sınır (değişmez kurallarla uyum):** `docs/sistem.md` amaçsız döngüyü ve dekoratif hareketi yasaklar. Tatmin edici
+  hareket ancak **mekanizmanın kendisi** olduğunda bu kurala uyar. Konuyla ilgisi olmayan bir "satisfying" döngü
+  eklenmez. Ses de yalnızca ekranda gerçekten olan olaya bağlanır.
+- **Ne zaman aranır:** konu bir süreç, akış, birikim, sıralama, dolma/boşalma, üretim bandı ya da çok sayıda benzer
+  birimin düzenli davranışı içeriyorsa. Tek bir olgu ya da soyut bir kavram anlatılıyorsa zorlanmaz.
+- **Nasıl kurulur:** olayları görüntünün kendi modelinden üret, sesi aynı fonksiyonlardan hesapla
+  (`docs/teknik-katalog.md` §4 ve §6: `wall.ts → wallAt, eventFrames`, `ses.ts → thin`). Yoğunluğu seyrelterek
+  ritmi koru; hepsini seslendirme.
+- **Nasıl doğrulanır (öneri):** benzer konulu iki filmde izleyici tutma eğrisini (ör. 3. ve 10. saniyedeki kalma,
+  ortalama izlenme yüzdesi) bu tür hareketin yoğun olduğu bölümlerle karşılaştır; mümkünse aynı filmin bu bölümü
+  sadeleştirilmiş bir varyantıyla A/B testi. Sonuç bu bölüme yazılır ve "hipotez" etiketi ancak o zaman kaldırılır.
+
 ## Konsept aşamasında hızlı kontrol listesi
 1. Tek metafor ve durum sözlüğü yazıldı mı? 2. Ölçeği gösterecek tanıdık referans var mı? 3. En az bir anlamlı
 dönüşüm var mı? 4. Zirve karesi hangisi? 5. Final son cümleyi görsel olarak tamamlıyor mu? 6. Her rengin görevi
-belli mi? 7. Farklı ölçümler ayrı görsel birimlerde mi?
+belli mi? 7. Farklı ölçümler ayrı görsel birimlerde mi? 8. (İsteğe bağlı) Mekanizmanın kendisinde ritmik,
+seslendirilebilir küçük olaylar var mı?
