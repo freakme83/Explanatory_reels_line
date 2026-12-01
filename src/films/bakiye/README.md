@@ -3,7 +3,7 @@
 Starbucks'ın ön ödemeli kartlardan doğan iki finansal avantajı: müşterilere borçlu olunan ~1,7 milyar $'lık ürün
 (sürekli, faizsiz bir finansman kaynağı) ve hiç kullanılmayacağı öngörülen bakiyelerden yılda 222 milyon $ gelir.
 1080×1920, 30 fps, 36,7 sn (1100 kare), Türkçe dış ses. Üretim: `npm run film -- bakiye` (dış ses kaydı gerekli, aşağıda).
-Durum: **düşük çözünürlüklü hareketli önizleme kullanıcı değerlendirmesinde**; nihai render onaydan sonra.
+Durum: **kullanıcı onaylı; nihai render alındı.**
 
 ## Stil briefi (kullanıcıdan)
 - **Ton ve tempo:** kısa, hızlı, dinamik, şaşırtıcı; Kavurma'dan belirgin biçimde daha hareketli (kamera, ölçek
@@ -53,8 +53,18 @@ Yalnızca CC0 (`audio/library/`): Kenney Impact/Interface/RPG + Meta naylon gita
 altın dönüşleri, yığına düşüşler ve pencere yanışları görüntünün kendi olay modellerinden hesaplanır (ses tam o kareye
 oturur). Miks: efekt veriyolu dış sesin ~12,6 LU altında, ducking 2,5 dB, +1 dB sabit ana kazanç → −19,2 LUFS, tepe −1,0 dBFS.
 
+## Altyazı (gömülü)
+Standart katman (`subtitles.tsx`, veri `script.ts → subs`): her zaman aynı yerde (alt kenar 1500 px), hareketsiz,
+en çok iki satır; kömür şerit üzerinde kâğıt rengi sans (kullanıcı seçimi; okunurluk için "kutu yok" kuralına bilinçli
+istisna). İlke: dış ses o anda ekranda yazanı aşağı yukarı söylüyorsa o bölümde altyazı yoktur. `script.ts` altyazı ile
+ekran metninin aynı karede olmasını derleme anında hata olarak yakalar (çıkış animasyonu dahil).
+
+## Teslim
+`out/bakiye/bakiye.mp4` (depoda değil): görüntü + miks · `bakiye_reels.mp4`: aynı görüntü, sosyal medya için ses
+master'ı (−14 LUFS hedef, gerçek tepe −1 dBTP) · `dis_ses.wav`, `efektler.wav` ayrı kanallar (işlemsiz).
+
 ## Dosyalar
-`palette.ts` palet · `cup.ts` bardak/kart geometrisi · `wall.ts` duvar modeli, canlı sistem, perspektifli kamera ·
+`subtitles.tsx` altyazı · `palette.ts` palet · `cup.ts` bardak/kart geometrisi · `wall.ts` duvar modeli, canlı sistem, perspektifli kamera ·
 `wallscene.tsx` açılıştan 222 milyona kesintisiz duvar sahnesi · `manhattan.tsx` silüet (yığın → bina, 175 pencere) ·
 `finale.tsx` ön ödeme ekonomisi ızgarası · `recording.ts` kayıt ve kelime zamanları · `script.ts` işaret listesi ·
 `ses.ts` ses olayları · `Film.tsx` sahneleme.
