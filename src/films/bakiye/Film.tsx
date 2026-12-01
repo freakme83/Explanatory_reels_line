@@ -7,7 +7,6 @@ import {AbsoluteFill, Sequence} from 'remotion';
 import {SceneFinale} from './finale';
 import {SceneManhattan} from './manhattan';
 import {SceneWall} from './wallscene';
-import {Subtitles} from './subtitles';
 import {B} from './script';
 
 export const BakiyeFilm: React.FC = () => {
@@ -23,7 +22,6 @@ export const BakiyeFilm: React.FC = () => {
       <Sequence from={0} durationInFrames={B.total} layout="none">
         <FinaleFrom from={B.final.start} />
       </Sequence>
-      <Subtitles />
     </AbsoluteFill>
   );
 };
