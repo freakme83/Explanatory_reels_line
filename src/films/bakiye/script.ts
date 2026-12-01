@@ -118,3 +118,32 @@ export const allText: {role: 'statement' | 'word' | 'figure' | 'shout' | 'unit';
   {role: 'word', text: copy.debt.word},
   {role: 'unit', text: copy.debt.unit},
 ];
+
+/* ---------------- Altyazı (kullanıcı isteği; görüntüye gömülür) ----------------
+ * İlke: ekranda yazan söz altyazıya girmez — cümlenin yalnızca bir kısmı ekranda olsa bile o kısım atlanır; kalan
+ * kısım altyazı olur ve ekran metniyle birlikte tek cümle gibi okunur ("1,7 milyar dolar · henüz servis edilmemiş
+ * ürün" + "borçlu."). Zamanlar kelime başlangıçlarından; `y` = satırın dikey merkezi (sahnenin boş bölgesi).
+ * Ayrı bir katmandır: işaret listesinin "tek metin" denetimine girmez.
+ */
+export type Sub = {text: string; in: number; out: number; y: number; x?: number};
+const SUB_Y = 1430;
+export const subs: Sub[] = [
+  {text: 'müşterilerine', in: W.musterilerine, out: W.musterilerine + 30, y: SUB_Y},
+  {text: 'borçlu.', in: recToFilm(6.32), out: W.nasil - 1, y: SUB_Y},
+  {text: 'Nasıl mı?', in: W.nasil, out: W.milyonlarca - 1, y: SUB_Y},
+  {text: 'Milyonlarca insan', in: W.milyonlarca, out: recToFilm(8.96) - 1, y: SUB_Y},
+  {text: 'Starbucks kartına para yüklüyor.', in: recToFilm(8.96), out: W.birileri - 1, y: SUB_Y},
+  {text: 'Birileri kahvesini alırken,', in: W.birileri, out: W.baskalari - 1, y: SUB_Y},
+  {text: 'başkaları yeniden para yüklüyor.', in: W.baskalari, out: W.boylece - 1, y: SUB_Y},
+  {text: 'Böylece Starbucks, müşterilerinden', in: W.boylece, out: W.surekli - 2, y: SUB_Y},
+  {text: 'kaynağı sağlıyor.', in: recToFilm(16.92), out: W.saglarEnd, y: 1310},
+  {text: 'Üstelik şirket,', in: W.ustelik, out: recToFilm(18.96) - 1, y: 820},
+  {text: 'hiç kullanılmayacağı öngörülen', in: recToFilm(18.96), out: recToFilm(20.6) - 1, y: 820},
+  {text: 'kart bakiyelerinden', in: recToFilm(20.6), out: W.y2026 - 1, y: 820},
+  {text: 'elde etti.', in: recToFilm(24.64), out: W.manhattan - 3, y: 1065},
+  {text: 'satın almaya yetecek kadar para!', in: recToFilm(27.68), out: W.modern - 6, y: 750},
+  {text: 'Modern kapitalizmde şirketler', in: W.modern, out: recToFilm(31.36) - 1, y: SUB_Y},
+  {text: 'sadece tüketimimizden değil,', in: recToFilm(31.36), out: B.final.text.in - 1, y: 1300},
+  // final metninin üçüncü satırının ("bile.") devamı olarak aynı satırda
+  {text: 'para kazanabiliyor.', in: recToFilm(34.56), out: B.total, y: 1190 + 2 * 108 + 66, x: 268},
+];
