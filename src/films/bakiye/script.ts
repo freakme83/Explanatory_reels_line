@@ -40,7 +40,7 @@ export const B = {
   label: {in: W.starbucks + 3, landed: W.starbucks + 17, out: W.bir7 - 20},
   /** Geri çekilme: "müşterilerine" ile başlar, "1,7" ile biter. */
   zoom: {at: W.musterilerine - 2, dur: 76},
-  debt: fig(W.bir7, W.nasil - 1),
+  debt: fig(W.bir7, W.nasil - 15),
   /** "Nasıl mı?": duvarın tepesine dalış; canlı sistem burada başlar. */
   dive: {at: W.nasil - 2, dur: 24},
   liveStart: W.nasil,
@@ -57,7 +57,7 @@ export const B = {
   },
   breakage: fig(W.n222, W.ettiEnd - 4),
   manhattan: {start: W.manhattan - 2, end: W.modern + 2},
-  homes: fig(W.n175, W.modern - 6),
+  homes: fig(W.n175, W.modern - 18),
   /** Final: Manhattan karosu geri çekilir, ön ödeme ekonomisinin ızgarası; "değil, tüketme" ile her şey ihtimale döner. */
   final: {start: W.modern + 2, pullDur: 84, wave: W.degil, text: closing},
 };
@@ -118,3 +118,26 @@ export const allText: {role: 'statement' | 'word' | 'figure' | 'shout' | 'unit';
   {role: 'word', text: copy.debt.word},
   {role: 'unit', text: copy.debt.unit},
 ];
+
+/* ---------------- Altyazı (standart katman, görüntüye gömülür) ----------------
+ * Sabit yer, sabit biçim, hareketsiz (kesme ile girer/çıkar); animasyonun parçası değildir.
+ * İlke: dış ses o anda ekranda yazanı aşağı yukarı söylüyorsa o bölümde hiç altyazı yoktur. Sonuç olarak altyazı ile
+ * ekran metni hiçbir karede birlikte görünmez. Bu katman işaret listesi denetimine girmez.
+ */
+export type Sub = {lines: string[]; in: number; out: number};
+
+export const subs: Sub[] = [
+  {lines: ['Starbucks, müşterilerine', 'henüz servis etmediği yaklaşık'], in: B.hook.out + 14, out: W.bir7 - 1},
+  {lines: ['Nasıl mı?'], in: W.nasil, out: W.milyonlarca - 1},
+  {lines: ['Milyonlarca insan', 'Starbucks kartına para yüklüyor.'], in: W.milyonlarca, out: W.birileri - 1},
+  {lines: ['Birileri kahvesini alırken,', 'başkaları yeniden para yüklüyor.'], in: W.birileri, out: W.boylece - 1},
+  {lines: ['Böylece Starbucks,', 'müşterilerinden'], in: W.boylece, out: B.fin.text.in - 1},
+  {lines: ['Üstelik şirket,', 'hiç kullanılmayacağı'], in: B.fin.text.out + 14, out: W.ongorulen - 1},
+  {lines: ['öngörülen kart bakiyelerinden', '2026 yılında'], in: W.ongorulen, out: B.breakage.in - 1},
+  {lines: ['Modern kapitalizmde şirketler', 'sadece tüketimimizden değil,'], in: W.modern, out: B.final.text.in - 1},
+];
+// denetim: altyazı hiçbir ekran metniyle aynı karede olamaz
+for (const s of subs)
+  for (const c of cues)
+    if (['statement', 'figure', 'shout'].includes(c.kind) && s.in < c.out + 14 && s.out > c.in) throw new Error(`Altyazı "${s.lines[0]}" ekran metni [${c.id}] ile çakışıyor`);
+
