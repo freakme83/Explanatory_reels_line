@@ -13,3 +13,4 @@ audio/external/*
 # Üçüncü taraf görüntüler ve kişisel ses klonuyla üretilmiş dış sesler depoya girmez (bkz. film README'si)
 public/external/*
 audio/vo/kola-v60*
+audio/vo/bakiye*

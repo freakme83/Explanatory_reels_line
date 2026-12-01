@@ -1,21 +1,36 @@
 /**
- * BAKİYE — film (önizleme: üç kritik sahne art arda; kayıt gelince script.ts'teki B gerçek zamanlamayla değişir).
+ * BAKİYE — film. Üç sahne: duvar (tek kesintisiz kamera), Manhattan, final. Zamanlar script.ts → B
+ * (gerçek dış ses kaydının kelime zamanlarından).
  */
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
-import {SceneManhattan, SceneOpening, SceneSystem} from './scenes';
+import {SceneFinale} from './finale';
+import {SceneManhattan} from './manhattan';
+import {SceneWall} from './wallscene';
 import {B} from './script';
 
-export const BakiyeFilm: React.FC = () => (
-  <AbsoluteFill>
-    <Sequence from={B.opening.start} durationInFrames={B.opening.end - B.opening.start}>
-      <SceneOpening />
+export const BakiyeFilm: React.FC = () => {
+  const m = B.manhattan;
+  return (
+    <AbsoluteFill>
+      <Sequence from={0} durationInFrames={m.start}>
+        <SceneWall />
+      </Sequence>
+      <Sequence from={m.start} durationInFrames={m.end - m.start}>
+        <SceneManhattan figureOut={B.homes.out - m.start} />
+      </Sequence>
+      <Sequence from={0} durationInFrames={B.total} layout="none">
+        <FinaleFrom from={B.final.start} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+
+/** Final sahnesi film karesiyle çalışır (Sequence ötelemesi yok): Manhattan'ın son karesinden devralır. */
+const FinaleFrom: React.FC<{from: number}> = ({from}) => (
+  <Sequence from={from} durationInFrames={B.total - from}>
+    <Sequence from={-from}>
+      <SceneFinale />
     </Sequence>
-    <Sequence from={B.system.start} durationInFrames={B.system.end - B.system.start}>
-      <SceneSystem />
-    </Sequence>
-    <Sequence from={B.manhattan.start} durationInFrames={B.manhattan.end - B.manhattan.start}>
-      <SceneManhattan />
-    </Sequence>
-  </AbsoluteFill>
+  </Sequence>
 );

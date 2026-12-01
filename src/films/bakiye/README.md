@@ -2,8 +2,8 @@
 
 Starbucks'ın ön ödemeli kartlardan doğan iki finansal avantajı: müşterilere borçlu olunan ~1,7 milyar $'lık ürün
 (sürekli, faizsiz bir finansman kaynağı) ve hiç kullanılmayacağı öngörülen bakiyelerden yılda 222 milyon $ gelir.
-1080×1920, 30 fps, hedef ~30 sn (en çok 35), Türkçe dış ses.
-Durum: **adım 3 — üç kritik anın stil kareleri kullanıcı onayında.** Tam animasyon ve render onaydan sonra.
+1080×1920, 30 fps, 36,7 sn (1100 kare), Türkçe dış ses. Üretim: `npm run film -- bakiye` (dış ses kaydı gerekli, aşağıda).
+Durum: **düşük çözünürlüklü hareketli önizleme kullanıcı değerlendirmesinde**; nihai render onaydan sonra.
 
 ## Stil briefi (kullanıcıdan)
 - **Ton ve tempo:** kısa, hızlı, dinamik, şaşırtıcı; Kavurma'dan belirgin biçimde daha hareketli (kamera, ölçek
@@ -26,27 +26,38 @@ Durum: **adım 3 — üç kritik anın stil kareleri kullanıcı onayında.** Ta
 7. Modern kapitalizmde şirketler sadece tüketimimizden değil, tüketme ihtimalimizden bile para kazanabiliyor.
 
 ## Görsel konsept — "Yapılmamış kahveler duvarı"
-Tek sembol: kesik çizgili, markasız, kapaklı boş karton bardak = parası ödenmiş ama henüz yapılmamış ürün. Bardaklar,
-koyu orman yeşili bir iç boşlukla ayrılmış dev bir duvar kurar. İki rakam iki ayrı görsel birimdir: 1,7 milyar
-duvarın kendisi (bir tarihte bekleyen stok), 222 milyon duvardan ayrılan altın akış (bir yılda biriken gelir);
-oranlanmaz, toplanmaz.
+Tek sembol: kesik çizgili, markasız, kapaklı boş karton bardak = parası ödenmiş ama henüz yapılmamış ürün. İki rakam iki
+ayrı görsel birim: 1,7 milyar duvarın kendisi (bir tarihte bekleyen stok), 222 milyon duvardan ayrılan altın yığınlar
+(bir yılda biriken gelir); oranlanmaz, toplanmaz.
 
-| # | Dış ses | Sahne (kamera ve dönüşüm) |
-|---|---|---|
-| 1 | Tuhaf ama gerçek… 1,7 milyar dolarlık ürün borçlu. | İlk kare: tek boş bardak yakından, kanca okunur. "Starbucks" ile kamera 44× hızla geri çekilir; bardak, kadraja sığmayan duvarın tek tuğlası çıkar, dipte minicik bir insan. "1,7 / milyar dolar" gökyüzüne oturur. |
-| 2 | Nasıl mı? | Kamera duvara dalar (yakın plan, duvarın tepesi). |
-| 3 | …para yüklüyor. Birileri kahvesini alırken, başkaları yeniden para yüklüyor. | Canlı sistem: gökten altın kartlar yağar, tepeye oturup dönerek boş bardağa dönüşür. Kırbaç kamera dibe iner: bardaklar dolup yeşillenir, düşer; sütunlar yerçekimiyle bir sıra iner. Geri çekilme: yağmur ve servis aynı anda, duvarın üst çizgisi dalgalanır ama duvar hiç boşalmaz. |
-| 4 | …sürekli bir finansman kaynağı sağlıyor. | (Geliştirilecek) Duvarın arkasında sürekli dönen para; akış hiç durmaz. |
-| 5 | …2026 yılında 222 milyon dolar gelir elde etti. | (Geliştirilecek) Hiç dolmayan bardaklar altına döner, duvardan ayrılıp iç içe altın yığınlar kurar; yıl boyunca biriken sayaç. |
-| 6 | Manhattan'da… 175 daire… | Altın bardak yığınları gökdelenlere uzar (One WTC, Empire State, Chrysler, 432 Park); yığının kenar çizgileri kat pencerelerine bölünür, tam 175 pencere yanar, nehirde yansır. |
-| 7 | Modern kapitalizmde… tüketme ihtimalimizden bile… | (Geliştirilecek) Kamera Manhattan'dan geri çekilir: şehrin pencereleri kesik çizgili "ihtimallere" döner, Starbucks'ın duvarı çok daha büyük bir ön ödeme ekonomisinin tek parçası olur. |
+| Dış ses | Sahne |
+|---|---|
+| Tuhaf ama gerçek: Starbucks… | İlk kare: tek boş bardak yakından, kanca. "Starbucks" kelimesiyle bardağa yeşil kalemle isim yazılır (logo yok; barista kalemi = erken marka referansı). |
+| …1,7 milyar dolarlık ürün borçlu. | 40× geri çekilme; sonunda alttan bakış perspektifi, duvar izleyicinin üstüne eğilir; dipte elinde bardak tutan, başı yukarıda bir insan; zemine düşen gölge. |
+| Nasıl mı? | Duvarın tepesine dalış (perspektif düzleşir). |
+| Milyonlarca insan… yüklüyor. Birileri… başkaları… | Gökten kartlar yağar, tepeye oturup bardağa döner · kırbaç kamera dibe: bardaklar yeşille dolup düşer, sütunlar iner · geri çekilme: iki akış, duvar hiç boşalmaz. |
+| Böylece… sürekli bir finansman kaynağı… | Alçak kadraj: duvarın altından hiç durmayan altın akış; "Sürekli *finansman*" altta. |
+| Üstelik… 222 milyon dolar gelir… | Kamera duvarı yukarı iter, zemin açılır: öngörülen bardaklar altına döner, duvardan kopup öne doğru büyüyerek iç içe yığınlara uçar; yerleri boş kalır. |
+| Manhattan'da… 175 daire… | Altın yığınlar gökdelenlere uzar, nehir yükselir; kenar çizgileri katlara bölünür, tam 175 pencere yanar. |
+| Modern kapitalizmde… tüketme ihtimalimizden bile… | Manhattan bir karoya küçülür: bardak duvarları, hediye kartları, biletler, abonelik takvimleri, telefonlar, hediye kutularından oluşan ön ödeme ekonomisi ızgarası. "Tüketimimizden" ile hepsi dolu ve yeşil; "değil, tüketme" ile merkezden dışa bir dalga hepsini kesik çizgili boş biçime (ihtimal), bir kısmını altına (hiç kullanılmayan) çevirir. Final cümlesi altta. |
+
+## Dış ses kaydı
+`audio/vo/bakiye-c.mp3` — ElevenLabs eleven_v4, "Turkish Onur" klon sesi (kullanıcı onaylı). Kişisel ses klonu: depoya
+girmez (.gitignore); yeniden üretmek için `recording.ts`'teki metin ve etiketlerle aynı ses/model. 4 çekim üretildi
+(~2.650 kredi): ilk ikisi ~38 sn (yavaş); `[energetic] [quickly]` yönlendirmesiyle ikinci tur ~35,6 sn → C seçildi,
+kesimsiz ve işlemsiz kullanıldı. Kelime zamanları: ElevenLabs Scribe; silencedetect ile doğrulandı.
+Not: v4 modelinde stability/similarity ayarı bu araçtan verilemedi; ses profili klonun kendisi.
+
+## Ses
+Yalnızca CC0 (`audio/library/`): Kenney Impact/Interface/RPG + Meta naylon gitar. 120 olay; kart oturuşları, servisler,
+altın dönüşleri, yığına düşüşler ve pencere yanışları görüntünün kendi olay modellerinden hesaplanır (ses tam o kareye
+oturur). Miks: efekt veriyolu dış sesin ~12,6 LU altında, ducking 2,5 dB, +1 dB sabit ana kazanç → −19,2 LUFS, tepe −1,0 dBFS.
 
 ## Dosyalar
-`palette.ts` filme özgü palet · `cup.ts` bardak/kart geometrisi (ekran boyutuna göre ayrıntı düzeyi) · `wall.ts`
-duvar modeli ve canlı sistem olayları · `scenes.tsx` üç kritik sahne · `script.ts` geçici (kilitli metin + önizleme
-süreleri; zamanlama kayıttan sonra) · `Film.tsx` önizleme.
-Stil kareleri: `npx remotion still src/index.ts bakiye out/bakiye/k.png --frame=N` (açılış 0–199, sistem 200–499,
-Manhattan 500–719).
+`palette.ts` palet · `cup.ts` bardak/kart geometrisi · `wall.ts` duvar modeli, canlı sistem, perspektifli kamera ·
+`wallscene.tsx` açılıştan 222 milyona kesintisiz duvar sahnesi · `manhattan.tsx` silüet (yığın → bina, 175 pencere) ·
+`finale.tsx` ön ödeme ekonomisi ızgarası · `recording.ts` kayıt ve kelime zamanları · `script.ts` işaret listesi ·
+`ses.ts` ses olayları · `Film.tsx` sahneleme.
 
 ## Doğruluk notu
 **Kaynak durumu:** Starbucks rakamları kullanıcının araştırma notundan (1 Aralık 2026). SEC sayfaları bu çalışma
