@@ -35,7 +35,9 @@ type Key = {at: number; dur: number; to: Partial<Cam>; e?: (t: number) => number
 const START: Cam = {s: 40, fx: FX, fy: FY, sx: 548, sy: 1250, p: 0, vx: 540};
 const KEYS: Key[] = [
   // geri çekilme: son kadrajda duvar tabanı ~1600'de, perspektif açılır
-  {at: B.zoom.at, dur: B.zoom.dur, to: {s: 2.2, sx: 600, sy: 1660 + FY * 2.2, p: 0.72}, e: ease.zoom},
+  {at: B.zoom.at, dur: B.zoom.dur, to: {s: 2.2, sx: 600, sy: 1660 + FY * 2.2}, e: ease.zoom},
+  // perspektif yalnızca duvar kadraja yerleşirken açılır (yakın planda taban çok uzaktadır)
+  {at: B.zoom.at + B.zoom.dur - 26, dur: 30, to: {p: 0.72}, e: ease.move},
   // "Nasıl mı?": tepeye dalış
   {at: B.dive.at, dur: B.dive.dur, to: {s: 4.4, fx: colX(86) + PX / 2, fy: TOP_Y + 4 * PY, sx: 540, sy: 1020, p: 0}, e: ease.snap},
   {at: B.dive.at + B.dive.dur, dur: B.whip.at - B.dive.at - B.dive.dur, to: {s: 4.7}, e: ease.move},
