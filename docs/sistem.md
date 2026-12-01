@@ -1,5 +1,8 @@
 # Sistem: ilkeler, teknik çözümler, dersler
 
+> Yeniden kullanılabilir kodun ayrıntılı haritası: `docs/teknik-katalog.md`. Yaratıcı yol gösterici ilkeler:
+> `docs/yaratici-ilkeler.md`. Bu belge değişmez ilkeleri ve dersleri tutar.
+
 Neden böyle çalıştığımızın kaydı. Ne yapılacağı ve sırası: `AGENTS.md`. Örnekler referans film *Kavurma*'dandır;
 **örnekler kural değildir**, yeni konu kendi görsel fikrini bulur.
 
@@ -64,7 +67,10 @@ deterministiklik içerik düzeyindedir.
   WhisperX, Montreal Forced Aligner — kullanılabilirse). Model indirilemeyen ortamda `tools/audio/hizala.py`:
   sessizlik tespiti + hece çekirdeği (300–3000 Hz enerji tepeleri), ±~40 ms; hızlı/yutulan heceler sayımı ±1–2
   kaydırabilir → sonuç bloklar ve duraklamalarla gözle doğrulanır.
-- API entegrasyonu henüz yok; gelecekte TTS + zaman damgası birlikte alınırsa 4–5. adımlar otomatikleşir.
+- **ElevenLabs MCP (Bakiye'de doğrulandı):** kullanıcı onayıyla klon sesle `eleven_v4` üretimi + Scribe dökümüyle
+  kelime zaman damgaları; 4–5. adımlar fiilen otomatikleşti. Kilitli metne yalnızca seslendirilmeyen yönlendirme
+  etiketleri eklenir; tempo `[energetic] [quickly]` ile ~%8 hızlandı. Ayrıntı: `docs/teknik-katalog.md` §6.
+- Hız aralığı yalnızca üst sınır değil, tarzdır: sakin filmde ~5,3 hece/sn (Kavurma), hızlı filmde ~5,6 (Bakiye).
 
 ## 5. Ses tasarımı
 
@@ -96,3 +102,9 @@ deterministiklik içerik düzeyindedir.
 - Lisansı sayfadan kontrol etmeden ses kullanmak; CC0 olmayanı depoya eklemek.
 - Ses değişti diye görüntüyü yeniden render etmek.
 - Dinlemeden "ses iyi" demek.
+- Perspektifi kamera çok yakındayken açmak (ara karelerde kadraj boşaldı); olay modelinin yerel saatiyle film karesini
+  karıştırmak (dönüşümler görünmedi). İkisi de tip denetimi ve audit'ten geçti; yalnızca kontak sayfası yakaladı.
+- Ölçeği göstermesi gereken nesneleri birbirine değecek kadar sıkı dizmek (desene dönüşür, kimliğini kaybeder).
+- Yoruma açık bir talimatı (ör. altyazı ilkesi) özetleyip teyit almadan uygulamak.
+- Altyazıda konturlu yazı: yoğun dokuda okunmadı; standart altyazıda koyu şerit seçildi (kullanıcı kararı; "kutu yok"
+  kuralının bilinçli tek istisnası, yalnızca altyazı katmanı için).

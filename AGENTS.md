@@ -4,12 +4,15 @@ Bu repo, **kod ile üretilen kısa açıklayıcı dikey videolar** (Instagram Re
 için bir üretim hattıdır. Her video bir "film"dir: Remotion (React + TypeScript) ile kare kare, deterministik çizilir;
 dış ses ve ses efektleri ayrı bir Python araç zinciriyle görüntüye kare hassasiyetinde bağlanır.
 
-`src/films/kavurma/` onaylanmış **referans film**dir (kahve çekirdeğinin kavrulması, ~51 sn). Onu **örnek** olarak oku;
-yaratıcı kararlarını (renkler, fincan, çekirdek, kırmızı "Çat.") yeni filmlere kural diye taşıma.
+Onaylanmış referans filmler (örnek olarak okunur; yaratıcı kararları yeni filmlere kural diye taşınmaz):
+`src/films/kavurma/` (sakin, makro↔mikro, ~51 sn) · `src/films/kola-v60/` (gerçek görüntü + çizim, ~64 sn) ·
+`src/films/bakiye/` (hızlı/dinamik, tek metafor, kesintisiz kamera, gömülü altyazı, ~37 sn).
 
-Belgeler (tekrarsız): bu dosya = **ne yapılır, hangi sırayla**. `docs/sistem.md` = **neden ve nasıl** (ilkeler,
-teknik çözümler, dersler). `docs/stil-briefi.md` = kullanıcının istediği tarzı almak için şablon.
-`src/films/kavurma/README.md` = referans filme özgü notlar.
+Belgeler (tekrarsız; yalnızca gerektiğinde okunur): bu dosya = **ne yapılır, hangi sırayla**. `docs/sistem.md` =
+**neden ve nasıl** (değişmez ilkeler, dersler). `docs/stil-briefi.md` = tarz soruları (adım 1).
+`docs/yaratici-ilkeler.md` = konsept/sanat yönetimi soruları (adım 2–3; zorunlu değil). `docs/teknik-katalog.md` =
+çözülmüş teknik problemler ve yeniden kullanılabilir kod (sahne yazmadan önce ilgili başlık). `docs/verimlilik.md` =
+zaman/token dersleri. `src/films/<film>/README.md` = filme özgü kayıt (yalnızca o filmle ilgili iş varsa).
 
 ## 0. Ortam
 
@@ -33,19 +36,23 @@ Kullanıcıya **yalnızca kalın** adımlarda sor. Teknik konular (maske, zamanl
 
 1. **Araştırma + doğruluk notu**: 3–6 temel iddia, kaynaklı, yaklaşık aralıklarla (film klasöründe `README.md`).
 2. **Kurgu, hook, dış ses metni** → **kullanıcı onayı.** Hook kitlenin gündelik deneyiminden/merakından kurulur;
-   hook'un sorusu filmde gerçekten cevaplanır. Dış ses yazım ilkeleri: `docs/sistem.md` §4.
+   hook'un sorusu filmde gerçekten cevaplanır. Dış ses yazım ilkeleri: `docs/sistem.md` §4. Konsept soruları:
+   `docs/yaratici-ilkeler.md` (son bölümdeki kontrol listesi). Kullanıcı metni kilitlediyse kelimeye dokunulmaz.
 3. **Açılış**: 2–3 statik alternatif (tam çözünürlük still, render değil) → **kullanıcı seçimi.**
-4. **Dış ses kaydı** (kullanıcı üretir/verir; ör. TTS). Kayıt gelmeden zamanlama kesinleşmez.
-5. **Hizalama**: kelime zaman kodları (TTS'in zaman damgaları / forced alignment; yoksa
+4. **Dış ses kaydı** (kullanıcı verir ya da onayıyla ElevenLabs MCP ile üretilir — kredi harcar; ayrıntı ve süre
+   tahmini: `docs/teknik-katalog.md` §6). Kayıt gelmeden zamanlama kesinleşmez. Klon ses kayıtları depoya girmez.
+5. **Hizalama**: kelime zaman kodları (öncelik ElevenLabs Scribe dökümü; yoksa
    `$PYTHON tools/audio/hizala.py kayit.mp3 metin.txt`) → `src/films/<film>/recording.ts` (klipler + kelimeler).
 6. **İşaret listesi** `script.ts` + `npm run audit -- <film>` + `npm run glyphs -- <film>`. Render yok, saniyeler.
 7. **Hedefli stiller**: kritik karelerin tam çözünürlük still'leri ve kırpıntıları
    (`npx remotion still src/index.ts <film> out/<film>/k.png --frame=N`). Sorunlar burada çözülür.
-8. **Sessiz görüntü**: `npm run film -- <film> goruntu` (~1 dk) + kare şeridi ile hareket kontrolü.
+8. **Hareket kontrolü**: 15–20 karelik düşük ölçekli kontak sayfası (`--scale=0.4`) her büyük değişiklikten sonra;
+   kullanıcıya gösterilecekse ½ ölçek önizleme (`--scale=0.5`, ses dahil). Nihai render (~10 dk) en sona kalır.
 9. **Ses tasarımı**: `src/films/<film>/ses.ts` (olaylar), `audio/library/`'den seçim
    (`$PYTHON tools/audio/ses_incele.py sayfa.png "audio/library/**/*.ogg"`), `npm run film -- <film> ses`.
    Görüntü yeniden render edilmez.
-10. **Kullanıcı: izleme ve dinleme onayı** → teslim (MP4 + ayrı `dis_ses.wav` / `efektler.wav`), commit.
+10. **Kullanıcı: izleme ve dinleme onayı** → (istenirse gömülü altyazı: önce 2–3 örnek kare) → nihai render →
+   teslim (MP4 + ayrı `dis_ses.wav` / `efektler.wav`; yayın için ayrı ses master'ı), commit.
 
 Ses karakterini dinleyemiyorsan bunu açıkça söyle; ölçümler (spektrogram, RMS) karakteri doğrulayamaz.
 
@@ -55,7 +62,9 @@ Ses karakterini dinleyemiyorsan bunu açıkça söyle; ölçümler (spektrogram,
    dışa aktarır), `Film.tsx` (sahneleme), `recording.ts` (kayıt hizalaması), `ses.ts` (ses olayları), `README.md`
    (doğruluk notu, filme özgü kararlar, kaynaklar/atıflar). Kavurma'daki aynı adlı dosyalar şablondur.
 2. `src/Root.tsx` içine bir satır ekle: `film('<film>', Bileşen, B.total)`.
-3. Filme özgü illüstrasyonlar `src/films/<film>/illustration/` altına; yalnızca gerçekten genel olan parçalar
+3. Önce `docs/teknik-katalog.md`'de benzer problemin çözümü var mı bak; varsa ilgili film dosyasından kopyalayıp uyarla.
+   Filme özgü renkler `src/films/<film>/palette.ts`'e (sistem belirteçleri değişmez).
+4. Filme özgü illüstrasyonlar `src/films/<film>/illustration/` altına; yalnızca gerçekten genel olan parçalar
    `src/system/` altına taşınır.
 
 ## 4. Değişmez kurallar (ayrıntı ve gerekçe: `docs/sistem.md`)
