@@ -10,6 +10,7 @@
 | `audio/library/` | CC0 1.0 | Kenney (Impact Sounds, Interface Sounds, RPG Audio), Meta Open Sound (Nylon Guitar); ayrıntı `audio/library/sources.json` |
 | `audio/external/` (depoda değil) | ör. CC BY 4.0 | Referans film çatlaması: "Egg drop" by debbicar (freesound.org/s/878408) — yayında atıf zorunlu |
 | `audio/vo/kavurma.mp3` | ElevenLabs planı koşulları | Referans film dış sesi; yalnızca bu filmi yeniden üretmek için |
+| `audio/vo/on-isitma.mp3` | ElevenLabs planı koşulları | Ön ısıtma filmi dış sesi ("explainer soothing"); yalnızca bu filmi yeniden üretmek için |
 
 Kural: depoya yalnızca yeniden dağıtımı serbest (CC0) ses dosyaları girer.
 

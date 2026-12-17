@@ -2,8 +2,7 @@
 
 Kahve ekipmanını demlemeden önce neden ısıtırız? Hario V60 02 seramik dripper üzerinden ısı transferi → seramiğin
 kademeli ısınması → yatak sıcaklığı → ekstraksiyon kinetiği → fincandaki olası fark → genelleme.
-1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: **stil kareleri** (`stil.tsx`, kompozisyon
-`on-isitma-stil`); sahne kodu, kayıt ve ses henüz yok.
+1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: **sessiz görüntü** (`npm run film -- on-isitma goruntu`); ses tasarımı (`ses.ts`) henüz yok.
 
 ## Konsept
 Demleme suyunun ikinci işi: soğuk ekipmanı ısıtmak. Tek V60'ın döküş döküş ısınması izlenir; temsil sistemi V60'ın
@@ -22,7 +21,7 @@ serin / daha sıcak) · fincan: aynı renk, farklı bileşen karışımı · eki
 "Önce *ısıtın*.".
 
 ## Ses
-**Kayıt** `audio/vo/on-isitma.mp3` (depoda değil, onay bekliyor): 2026-12-17, ElevenLabs, model `eleven_v4`, dil `tr`,
+**Kayıt** `audio/vo/on-isitma.mp3` (kullanıcı onaylı, depoda): 2026-12-17, ElevenLabs, model `eleven_v4`, dil `tr`,
 tek çekim; istenen stability 0,56 / similarity 0,78 — çıktı kaydı yalnızca dili listeliyor, bu ayarların uygulandığı
 doğrulanamadı. Ölçüm: 40,28 sn, 44,1 kHz mono, −16,8 LUFS, tepe −1,6 dBTP, ~5,4 hece/sn. Kelime zaman damgaları:
 `kelimeler.json`.
@@ -44,3 +43,8 @@ kullanılan model ve ayarlar arayüzden/çıktıdan not edilip buraya yazılacak
 | Bileşenler farklı kinetiğe sahip olabilir | üç aile (küçük asit/aroma, kafein, iri bileşik) farklı uzaklıkta | Córdoba 2021; Batali 2020 | Ailelerin göreli oranları nitel, ölçüm değil |
 | Fincandaki fark | kahve rengi aynı; yalnızca bileşen karışımı nitel olarak farklı | Batali, Ristenpart, Guinard 2020 | Ölçülmedi; dış ses "değiştirebiliyor" (olasılık) der |
 | Plastik ↔ porselen | plastik: ince ve hafif (az toplam kapasite) + düşük iletkenlik (ısı duvara sığ işler) | §3 | Nitel; malzeme katsayıları ölçülmedi. Çağrı bu yüzden "özellikle de ağır seramiği" der |
+
+## Dosyalar
+`script.ts` işaret listesi + zamanlama · `recording.ts` dış ses cümleleri ve kelime anları · `kelimeler.json` kelime
+zaman damgaları · `Film.tsx` sahneleme + metinler · `scenes.tsx` sahneler · `illustration/V60.tsx` V60 kesiti ve ısı dili.
+Parçacık sahnesi Kola + V60'ın molekül dilini (`../kola-v60/molecules.tsx`) kullanır.

@@ -10,7 +10,8 @@ import {KavurmaFilm as Kavurma} from './films/kavurma/Film';
 import {B as kavurma} from './films/kavurma/script';
 import {KolaV60Film} from './films/kola-v60/Film';
 import {B as kola} from './films/kola-v60/script';
-import {STIL_KARE_SAYISI, StilKareleri} from './films/on-isitma/stil';
+import {OnIsitmaFilm} from './films/on-isitma/Film';
+import {B as onIsitma} from './films/on-isitma/script';
 
 loadFonts();
 
@@ -18,4 +19,4 @@ const film = (id: string, component: React.FC, frames: number) => (
   <Composition key={id} id={id} component={component} durationInFrames={frames} fps={canvas.fps} width={canvas.width} height={canvas.height} />
 );
 
-export const Root: React.FC = () => <>{[film('kavurma', Kavurma, kavurma.total), film('kola-v60', KolaV60Film, kola.total), film('on-isitma-stil', StilKareleri, STIL_KARE_SAYISI)]}</>;
+export const Root: React.FC = () => <>{[film('kavurma', Kavurma, kavurma.total), film('kola-v60', KolaV60Film, kola.total), film('on-isitma', OnIsitmaFilm, onIsitma.total)]}</>;
