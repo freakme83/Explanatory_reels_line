@@ -65,10 +65,6 @@ const Spout: React.FC<{x: number; y: number; from: 'left' | 'right'}> = ({x, y, 
     </g>
   );
 };
-const Stream: React.FC<{x: number; y0: number; y1: number; t: number; w?: number}> = ({x, y0, y1, t, w = 10}) => (
-  <path d={`M ${x - w} ${y0} L ${x - w * 0.7} ${y1} L ${x + w * 0.7} ${y1} L ${x + w} ${y0} Z`} fill={heatColor(t)} stroke={color.ink} strokeWidth={3} />
-);
-
 const Baslik: React.FC = () => <Statement top={290} lines={['Demleme suyunun', <><Em>ikinci</Em> işi</>]} />;
 
 /* ---------- 1 · Açılış (B, seçildi): dev kesit; sıcak su soğuk porselene ilk ısısını veriyor ---------- */
