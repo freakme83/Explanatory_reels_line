@@ -2,7 +2,7 @@
 
 Kahve ekipmanını demlemeden önce neden ısıtırız? Hario V60 02 seramik dripper üzerinden ısı transferi → seramiğin
 kademeli ısınması → yatak sıcaklığı → ekstraksiyon kinetiği → fincandaki olası fark → genelleme.
-1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: **onaylandı** (görüntü ve ses; `npm run film -- on-isitma hepsi`). Teslim: MP4 + ayrı `dis_ses.wav` / `efektler.wav`.
+1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: **onaylandı** (görüntü ve ses; `npm run film -- on-isitma hepsi`). Teslim: MP4 + ayrı `dis_ses.wav` / `efektler.wav` + altyazı (`npm run srt -- on-isitma`).
 
 Ses: gerçek su dökülmesi ve damlama (Freesound CC0), duvarın ısınması için alçak sıcak doku (döküşler ilerledikçe kısılır),
 çözünmede sıcak panel sık/tiz, serin panel seyrek/pes tıkırtı; kapanışta naylon gitar. Miks ölçümü: dış ses −16,8 LUFS,
