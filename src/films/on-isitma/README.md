@@ -2,7 +2,7 @@
 
 Kahve ekipmanını demlemeden önce neden ısıtırız? Hario V60 02 seramik dripper üzerinden ısı transferi → seramiğin
 kademeli ısınması → yatak sıcaklığı → ekstraksiyon kinetiği → fincandaki olası fark → genelleme.
-1080×1920, 30 fps, hedef ~28–32 sn (kesin süre kayıttan). Durum: **stil kareleri** (`stil.tsx`, kompozisyon
+1080×1920, 30 fps, tahmini ~42–44 sn (tam metin kullanıcı kararıyla korundu; kesin süre kayıttan). Durum: **stil kareleri** (`stil.tsx`, kompozisyon
 `on-isitma-stil`); sahne kodu, kayıt ve ses henüz yok.
 
 ## Konsept
