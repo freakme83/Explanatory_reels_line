@@ -9,7 +9,7 @@ import {color, emphasis, margin, type} from '../../system/tokens';
 import {mix} from '../../system/motion';
 import {blob, rand, smoothClosed} from '../../system/organic';
 import {Aroma, Caffeine, WaterField, scatter} from '../kola-v60/molecules';
-import {ExteriorV60, PLASTIK, PORSELEN, SectionV60, heatColor, type Body, type Heat} from './illustration/V60';
+import {PLASTIK, PORSELEN, SectionV60, heatColor, type Body, type Heat} from './illustration/V60';
 
 const W = 1080;
 const H = 1920;
@@ -71,19 +71,7 @@ const Stream: React.FC<{x: number; y0: number; y1: number; t: number; w?: number
 
 const Baslik: React.FC = () => <Statement top={290} lines={['Demleme suyunun', <><Em>ikinci</Em> işi</>]} />;
 
-/* ---------- 1 · Açılış A: tek V60, dışarıdan; ağızdan bakınca iç yüzey hâlâ soğuk ---------- */
-const AcilisA: React.FC = () => (
-  <AbsoluteFill style={{background: color.paper}}>
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <Stream x={540} y0={700} y1={1080} t={0.88} w={13} />
-      <Spout x={540} y={700} from="right" />
-      <ExteriorV60 k={6.2} ox={540} oy={1060} inner={0.04} liquid={12} t={0.84} />
-    </svg>
-    <Baslik />
-  </AbsoluteFill>
-);
-
-/* ---------- 2 · Açılış B: dev kesit; sıcak su soğuk porselene ilk ısısını veriyor ---------- */
+/* ---------- 1 · Açılış (B, seçildi): dev kesit; sıcak su soğuk porselene ilk ısısını veriyor ---------- */
 const AcilisB: React.FC = () => (
   <AbsoluteFill style={{background: color.paper}}>
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
@@ -386,7 +374,6 @@ const Final: React.FC = () => (
 );
 
 const FRAMES: React.FC[] = [
-  AcilisA,
   AcilisB,
   Dokusler,
   Parcacik,

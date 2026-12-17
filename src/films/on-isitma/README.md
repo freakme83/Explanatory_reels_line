@@ -6,18 +6,18 @@ kademeli ısınması → yatak sıcaklığı → ekstraksiyon kinetiği → finc
 `on-isitma-stil`); sahne kodu, kayıt ve ses henüz yok.
 
 ## Konsept
-İki özdeş V60; ısıtılmamış olan, demleme suyunun ısısına ortak olur. Tek temsil sistemi: V60'ın kendisi ve kesitleri.
-Isı = renk (`illustration/V60.tsx → heat`): düz, kademeli bantlar; ölçek, lejant, °C etiketi yok (termal kamera / ölçüm
-izlenimi verilmez). Kesik çizgi = kağıt üzerinde (teorik), düz çizgi = gerçek demleme.
+Demleme suyunun ikinci işi: soğuk ekipmanı ısıtmak. Tek V60'ın döküş döküş ısınması izlenir; temsil sistemi V60'ın
+kendisi ve kesitleridir. Isı = renk (`illustration/V60.tsx → heat`): düz, kademeli bantlar; ölçek, lejant, °C etiketi
+yok (termal kamera / ölçüm izlenimi verilmez). Açılış: dev kesit (stil karesi B).
 
-## Dış ses (kullanıcı metni, 2026-12-17; TTS metninde "V60" geçmez)
+## Dış ses (onaylı metin, 2026-12-17)
 Demleme suyunuz, siz fark etmeden ikinci bir iş yapıyor: Soğuk ekipmanınızı ısıtıyor ve bunun bir bedeli var.
 Özellikle ilk döküşte seramik, sudan önemli miktarda ısı çekebiliyor. Sonraki döküşlerde malzeme ısındıkça bu etki azalıyor.
-Ancak daha düşük sıcaklıkta kahvedeki bileşenler daha yavaş çözünüyor. Bu da fincandaki tat dengesini ciddi şekilde değiştirebiliyor.
+Ancak daha düşük sıcaklıkta kahvedeki bileşenler daha yavaş çözünüyor. Bu da fincandaki tat dengesini değiştirebiliyor.
 Aynı fiziksel kural diğer demleme ekipmanları için de geçerli. Etki, malzemeye ve ekipmanın ağırlığına göre değişiyor.
-Suyunuzun demleme gücünü malzemeyle paylaşmamak için ekipmanınızı mutlaka önden ısıtın!
+Suyunuzun demleme gücünü malzemeyle paylaşmamak için ekipmanınızı, özellikle de ağır seramiği, önden ısıtın!
 
-Stil kareleri (sırayla): açılış A (dış görünüş) / açılış B (dev kesit) · aynı duvar 1–2–3. döküş · parçacık (daha
+Stil kareleri (sırayla): açılış B (dev kesit; A elendi) · aynı duvar 1–2–3. döküş · parçacık (daha
 serin / daha sıcak) · fincan: aynı renk, farklı bileşen karışımı · ekipmanlar · porselen ↔ plastik yakın kesit · final
 "Önce *ısıtın*.".
 
@@ -37,5 +37,5 @@ kullanılan model ve ayarlar arayüzden/çıktıdan not edilip buraya yazılacak
 | Fark döküşlerle küçülür, eşitlenmez | ısıtılmamış/ısıtılmış sıvı rengi yaklaşır ama aynı olmaz | §2 Aşama 2 | Nitel |
 | Serin yatakta çözünme yavaşlar | parçacıktan çıkan bileşik az ve yakında | Moroney 2015; Wang & Lim 2021 | Küçük sıcaklık farkının büyüklüğü bilinmiyor |
 | Bileşenler farklı kinetiğe sahip olabilir | üç aile (küçük asit/aroma, kafein, iri bileşik) farklı uzaklıkta | Córdoba 2021; Batali 2020 | Ailelerin göreli oranları nitel, ölçüm değil |
-| Fincandaki fark | kahve rengi aynı; yalnızca bileşen karışımı nitel olarak farklı | Batali, Ristenpart, Guinard 2020 | Ölçülmedi; dış sesteki "ciddi şekilde" kaynakla desteklenmiyor (bkz. kullanıcıya not) |
-| Plastik ↔ porselen | plastik: ince ve hafif (az toplam kapasite) + düşük iletkenlik (ısı duvara sığ işler) | §3 | Nitel; malzeme katsayıları ölçülmedi |
+| Fincandaki fark | kahve rengi aynı; yalnızca bileşen karışımı nitel olarak farklı | Batali, Ristenpart, Guinard 2020 | Ölçülmedi; dış ses "değiştirebiliyor" (olasılık) der |
+| Plastik ↔ porselen | plastik: ince ve hafif (az toplam kapasite) + düşük iletkenlik (ısı duvara sığ işler) | §3 | Nitel; malzeme katsayıları ölçülmedi. Çağrı bu yüzden "özellikle de ağır seramiği" der |
