@@ -288,12 +288,12 @@ const Portafiltre: React.FC<{x: number; y: number; k: number; h: number}> = ({x,
 
 /** Hücre konumları (etiketler Film.tsx'te aynı tablodan). */
 export const GEAR_CELLS = [
-  {x: 285, y: 330},
-  {x: 795, y: 330},
-  {x: 285, y: 790},
-  {x: 795, y: 790},
-  {x: 285, y: 1300},
-  {x: 795, y: 1300},
+  {x: 285, y: 220},
+  {x: 795, y: 220},
+  {x: 285, y: 640},
+  {x: 795, y: 640},
+  {x: 285, y: 1060},
+  {x: 795, y: 1060},
 ] as const;
 export const gearEnter = (F: number, i: number) => settle(F, B.gear.items + i * 6);
 export const gearExit = (F: number) => prog(F, B.gear.exit, 16, ease.exit);
@@ -308,7 +308,7 @@ export const SceneGear: React.FC<{from: number}> = ({from}) => {
     <SectionV60 key="e2" id="e2" k={k} ox={0} oy={0} b={CAM} left={lerpHeat(COLD, genel(1.2), hk)} right={lerpHeat(COLD, genel(1.2), hk)} brew={brew(lerp(0.9, 0.68, hk))} handle={false} line={3.4} />,
     <SectionV60 key="e3" id="e3" k={k} ox={0} oy={0} b={METAL} left={lerpHeat(COLD, genel(2.5, 0.78), hk)} right={lerpHeat(COLD, genel(2.5, 0.78), hk)} brew={brew(lerp(0.9, 0.74, hk))} handle={false} line={3.4} />,
     <SectionV60 key="e4" id="e4" k={k} ox={0} oy={0} b={PLASTIK} left={lerpHeat(COLD, PLASTIK_1, hk)} right={lerpHeat(COLD, PLASTIK_1, hk)} brew={brew(lerp(0.9, 0.76, hk))} handle={false} line={3.4} />,
-    <FrenchPress key="e5" x={0} y={-10} k={2.3} h={hk} />,
+    <FrenchPress key="e5" x={0} y={20} k={2.0} h={hk} />,
     <Portafiltre key="e6" x={-55} y={120} k={3.2} h={hk} />,
   ];
   const ex = gearExit(F);

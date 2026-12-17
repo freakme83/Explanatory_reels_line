@@ -67,6 +67,8 @@ Ses karakterini dinleyemiyorsan bunu açıkça söyle; ölçümler (spektrogram,
 - Yapay zekâ klişesi yok (kıvrımlı duman, parlayan parçacık, glow/gradyan/kart, jenerik whoosh/bip).
 - Önce dış ses, sonra animasyon zamanlaması; onaylı kaydın hızı/nefesi korunur (germe, kompresyon, reverb yok).
 - Ses değiştiği için görüntü yeniden render edilmez; video süresi konuya göre belirlenir, sabit hedefe zorlanmaz.
+- Altyazı görüntüye gömülür (`src/system/subtitles.tsx`, veri `script.ts → subs`, `checkSubs` denetler): sabit yer, hareketsiz,
+  ≤ 2 × 42 karakter; ekran metni aynı sözü söylerken altyazı yok. Diğer unsurlar şeridin (y 1380–1500) dışında kalır.
 - **Lisans:** depoya yalnızca CC0 ses girer (`audio/library/`). Atıf gerektiren sesler `audio/external/` içinde yerel
   kalır (git yok sayar), kaynağı `audio/external/KAYNAKLAR.md`'ye yazılır; yayında atıf zorunludur.
 - Repoya kişisel bilgi, sır/anahtar, render çıktısı (`out/`), `node_modules` girmez.

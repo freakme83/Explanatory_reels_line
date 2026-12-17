@@ -6,7 +6,8 @@ import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {color, margin, type} from '../../system/tokens';
 import {Fade, Lines} from '../../system/type';
 import {DIVE, GEAR_CELLS, SceneFinal, SceneGear, SceneMaterial, SceneParticles, SceneV60, diveIris, gearEnter, gearExit, matExit, matIn, tempTagPos} from './scenes';
-import {B, copy} from './script';
+import {Subtitles} from '../../system/subtitles';
+import {B, copy, subs} from './script';
 
 const Seq: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => (
   <Sequence from={from} durationInFrames={to - from}>
@@ -63,11 +64,11 @@ export const OnIsitmaFilm: React.FC = () => {
 
       {/* etiketler (veri): döküş sırası, yatak sıcaklığı, ekipman adları, malzeme */}
       {copy.pours.map((t, i) => (
-        <RightTag key={t} y={1480} in={pours[i]} out={pours[i + 1] - 10}>
+        <RightTag key={t} y={1290} in={pours[i]} out={pours[i + 1] - 10}>
           {t}
         </RightTag>
       ))}
-      <RightTag y={1480} in={B.fin.push + 20} out={B.fin.pull}>
+      <RightTag y={1290} in={B.fin.push + 20} out={B.fin.pull}>
         {copy.pours[0]}
       </RightTag>
       {f >= B.part.start && f < B.part.end
@@ -85,7 +86,7 @@ export const OnIsitmaFilm: React.FC = () => {
       {f >= B.gear.start && f < B.gear.end
         ? GEAR_CELLS.map((c, i) => {
             const e = gearEnter(f, i);
-            const y = c.y + (i < 4 ? 330 : 300) + (1 - e) * 1400 - ge * 1500;
+            const y = c.y + (i < 4 ? 315 : 285) + (1 - e) * 1400 - ge * 1500;
             return (
               <div key={i} style={{...unit, position: 'absolute', left: c.x - 300, width: 600, textAlign: 'center', top: y}}>
                 {copy.gear[i]}
@@ -103,6 +104,7 @@ export const OnIsitmaFilm: React.FC = () => {
             </div>
           ))
         : null}
+      <Subtitles subs={subs} />
     </AbsoluteFill>
   );
 };

@@ -4,6 +4,7 @@
  * Ekrana gelen her şey ve dış ses burada zamanı ve amacıyla bildirilir. Zaman çizelgesi gerçek dış ses
  * kaydından türetilir (recording.ts). Saf veri — Remotion'a bağlı değil.
  */
+import {checkSubs, type Sub} from '../../system/subs';
 import type {Cue, FilmSpec, Voice} from '../../system/principles';
 import {textSpan} from '../../system/timing';
 import {REC, recToFilm} from './recording';
@@ -111,3 +112,21 @@ export const allText: {role: 'statement' | 'word' | 'figure' | 'shout' | 'unit';
   ...copy.closing.map((text) => ({role: 'statement' as const, text})),
   ...[...copy.pours, ...copy.temps, ...copy.gear].map((text) => ({role: 'unit' as const, text})),
 ];
+
+/* ---------------- Altyazı (standart katman, görüntüye gömülür: src/system/subtitles.tsx, src/system/subs.ts) ----------------
+ * Kelime zamanlarından. Hook ("ikinci iş") ve kapanış ("Önce ısıtın.") ekranda yazarken altyazı yok.
+ */
+export const subs: Sub[] = checkSubs(
+  [
+    {lines: ['Soğuk ekipmanınızı ısıtıyor', 've bunun bir bedeli var.'], in: B.hook.out + 14, out: 241},
+    {lines: ['Özellikle ilk döküşte seramik,', 'sudan önemli miktarda ısı çekebiliyor.'], in: 242, out: 390},
+    {lines: ['Sonraki döküşlerde malzeme', 'ısındıkça bu etki azalıyor.'], in: 391, out: 515},
+    {lines: ['Ancak daha düşük sıcaklıkta kahvedeki', 'bileşenler daha yavaş çözünüyor.'], in: 516, out: 657},
+    {lines: ['Bu da fincandaki tat', 'dengesini değiştirebiliyor.'], in: 658, out: 755},
+    {lines: ['Aynı fiziksel kural diğer demleme', 'ekipmanları için de geçerli.'], in: 756, out: 879},
+    {lines: ['Etki, malzemeye ve ekipmanın', 'ağırlığına göre değişiyor.'], in: 880, out: 1002},
+    {lines: ['Suyunuzun demleme gücünü', 'malzemeyle paylaşmamak için'], in: 1003, out: 1098},
+    {lines: ['ekipmanınızı, özellikle de', 'ağır seramiği,'], in: 1099, out: B.fin.text.in - 1},
+  ],
+  cues,
+);
