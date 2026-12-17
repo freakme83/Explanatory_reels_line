@@ -2,7 +2,7 @@
 
 Kahve ekipmanını demlemeden önce neden ısıtırız? Hario V60 02 seramik dripper üzerinden ısı transferi → seramiğin
 kademeli ısınması → yatak sıcaklığı → ekstraksiyon kinetiği → fincandaki olası fark → genelleme.
-1080×1920, 30 fps, tahmini ~42–44 sn (tam metin kullanıcı kararıyla korundu; kesin süre kayıttan). Durum: **stil kareleri** (`stil.tsx`, kompozisyon
+1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: **stil kareleri** (`stil.tsx`, kompozisyon
 `on-isitma-stil`); sahne kodu, kayıt ve ses henüz yok.
 
 ## Konsept
@@ -22,6 +22,11 @@ serin / daha sıcak) · fincan: aynı renk, farklı bileşen karışımı · eki
 "Önce *ısıtın*.".
 
 ## Ses
+**Kayıt** `audio/vo/on-isitma.mp3` (depoda değil, onay bekliyor): 2026-12-17, ElevenLabs, model `eleven_v4`, dil `tr`,
+tek çekim; istenen stability 0,56 / similarity 0,78 — çıktı kaydı yalnızca dili listeliyor, bu ayarların uygulandığı
+doğrulanamadı. Ölçüm: 40,28 sn, 44,1 kHz mono, −16,8 LUFS, tepe −1,6 dBTP, ~5,4 hece/sn. Kelime zaman damgaları:
+`kelimeler.json`.
+
 ElevenLabs "explainer soothing" (Kavurma'nın sesi). Doğrulanan: ses hesapta mevcut, voice_id `tx8cpWYFvgvrMTxcgtOo`,
 "generated", Türkçe. **Doğrulanamayan:** Kavurma'daki model ve ayarlar — stability ≈ 56, similarity ≈ 78 yalnızca eski
 dosya adından okunmuştur; model hiç kaydedilmemiştir. Bunlar başlangıç değeridir, kesin bilgi değildir; üretimde
