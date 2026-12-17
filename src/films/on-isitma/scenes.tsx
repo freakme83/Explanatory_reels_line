@@ -371,25 +371,76 @@ export const SceneMaterial: React.FC<{from: number}> = ({from}) => {
   );
 };
 
-/* ================= Sahne 7 · ön ısıtma ================= */
+/* ================= Sahne 7 · ön ısıtma → aynı döküş, bu kez ısıtılmış ================= */
+
+/** Kamera: z = 0 dev kesit, z = 1 duvarın yakın kesiti (Sahne 2 ile aynı kadraj). */
+const camera = (z: number) => {
+  const k = lerpScale(BIG.k, CLOSE.k, z);
+  const px = lerp(BIG.ox + rIn(FOCUS_Y) * BIG.k, CLOSE.x, z);
+  const py = lerp(BIG.oy + FOCUS_Y * BIG.k, CLOSE.y, z);
+  return {k, ox: px - rIn(FOCUS_Y) * k, oy: py - FOCUS_Y * k};
+};
+
+/** Sürahi: ön ısıtma suyu filtreden geçip buraya akar, sonra atılır. */
+const Carafe: React.FC<{x: number; y: number; level: number; fill: string}> = ({x, y, level, fill}) => {
+  const w = 330;
+  const h = 300;
+  const body = `M ${x - w / 2} ${y} L ${x + w / 2} ${y} L ${x + w / 2 + 20} ${y + h} L ${x - w / 2 - 20} ${y + h} Z`;
+  const wy = y + h - level * (h - 40);
+  return (
+    <g>
+      <path d={body} fill={color.ink} opacity={0.16} transform="translate(9 7)" />
+      <path d={body} fill="#E4ECEF" />
+      {level > 0.01 ? <path d={`M ${x - w / 2 - 20 * ((wy - y) / h)} ${wy} L ${x + w / 2 + 20 * ((wy - y) / h)} ${wy} L ${x + w / 2 + 20} ${y + h} L ${x - w / 2 - 20} ${y + h} Z`} fill={fill} /> : null}
+      <path d={body} fill="none" stroke={color.ink} strokeWidth={5} strokeLinejoin="round" />
+    </g>
+  );
+};
 
 export const SceneFinal: React.FC<{from: number}> = ({from}) => {
   const F = useF(from);
   const f = B.fin;
   const e = settle(F, f.start, true);
-  const warm = prog(F, f.flow + 6, f.warmEnd - f.flow, ease.time);
   const sp = prog(F, f.start + 4, 18, ease.set);
-  const flowing = F >= f.flow;
-  const heat = lerpHeat(COLD, ONISITMA, warm);
-  const liquid = lerp(92, 70, prog(F, f.flow, 30, ease.set));
+  const z = prog(F, f.push, 30, ease.zoom) - prog(F, f.pull, 32, ease.zoom);
+  const cam = camera(z);
+  const heat = lerpHeat(COLD, ONISITMA, prog(F, f.flow + 6, f.rinseEnd + 20 - f.flow, ease.time));
+  // ön ısıtma suyu: filtreden geçer, uçtan sürahiye akar; akış durunca süzülüp biter
+  const rinse = F < f.grounds;
+  const rinsing = F >= f.flow && F < f.rinseEnd;
+  const pool = rinse ? lerp(lerp(92, 74, prog(F, f.flow, 24, ease.set)), 92, prog(F, f.rinseEnd, 22, ease.set)) : 92;
+  const drain = F >= f.flow + 10 && F < f.rinseEnd + 18;
+  // sürahi: ısıtma suyuyla dolar ve atılır; geri çekilişte boş döner, demlenen kahve damlar
+  const back = F >= f.pull;
+  const carafeLevel = back ? prog(F, f.pull + 26, 60, ease.time) * 0.6 : prog(F, f.flow + 10, f.rinseEnd + 18 - f.flow - 10, ease.time) * 0.6;
+  const carafeX = W / 2 + (back ? 1 - settle(F, f.pull + 8, true) : prog(F, f.carafeOut, 22, ease.exit)) * 1100;
+  const brewDrip = F >= f.pull + 22;
+  // kahve: yukarıdan dökülür, yatak oluşur
+  const g = prog(F, f.grounds, 26, ease.set);
+  const bed = F >= f.grounds ? lerp(88, 51, g) : undefined;
+  // aynı döküş: duvar zaten ılık; sıvı neredeyse taze suyun rengini korur
+  const brewing = F >= f.pour;
+  const liquid = brewing ? lerp(lerp(92, 47, prog(F, f.pour, 30, ease.set)), 40, prog(F, f.pull, 110, ease.time)) : pool;
+  const t = brewing ? lerp(0.9, 0.85, prog(F, f.pour + 10, 50, ease.time)) : 0.86;
+  const tip = {x: cam.ox, y: cam.oy + 93 * cam.k};
+  const falling = F >= f.grounds - 10 && F < f.grounds + 22;
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <g transform={`translate(0 ${(1 - e) * 1500})`}>
-          <SectionV60 id="fn" k={8.2} ox={W / 2} oy={820} left={heat} right={heat} brew={{liquid, t: 0.86, stream: flowing, streamTop: 700}} handle={false} line={5} />
+          {(drain || brewDrip) && z < 0.05 ? <path d={`M ${tip.x - 5} ${tip.y} L ${tip.x - 4} 1880 L ${tip.x + 4} 1880 L ${tip.x + 5} ${tip.y} Z`} fill={brewDrip ? '#6B3E22' : heatColor(0.8)} stroke={color.ink} strokeWidth={2.5} /> : null}
+          {z < 0.05 ? <Carafe x={carafeX} y={1712} level={carafeLevel} fill={back ? '#6B3E22' : heatColor(0.78)} /> : null}
+          {falling && z < 0.05
+            ? Array.from({length: 40}, (_, i) => {
+                const u = (F - (f.grounds - 10) - rand(`fg${i}`) * 12) / 20;
+                if (u < 0 || u > 1) return null;
+                return <circle key={i} cx={W / 2 + (rand(`fx${i}`) - 0.5) * 220} cy={lerp(-60, 1180, u * u)} r={6 + rand(`fs${i}`) * 6} fill="#5F3C25" />;
+              })
+            : null}
+          <SectionV60 id="fn" k={cam.k} ox={cam.ox} oy={cam.oy} left={heat} right={heat} brew={{liquid, bed, t, stream: (rinsing || brewing) && z < 0.98, streamTop: lerp(640, -400, z)}} handle={false} line={5} />
         </g>
-        <g transform={`translate(${(1 - sp) * 700} ${-(1 - sp) * 400})`}>
-          <Spout x={W / 2} y={700} />
+        <g transform={`translate(${(1 - sp) * 700} ${-(1 - sp) * 400 - z * 900})`}>
+          <Spout x={W / 2} y={640} />
         </g>
       </svg>
     </AbsoluteFill>

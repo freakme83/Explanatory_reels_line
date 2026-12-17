@@ -67,6 +67,9 @@ export const OnIsitmaFilm: React.FC = () => {
           {t}
         </RightTag>
       ))}
+      <RightTag y={1480} in={B.fin.push + 20} out={B.fin.pull}>
+        {copy.pours[0]}
+      </RightTag>
       {f >= B.part.start && f < B.part.end
         ? (['serin', 'sicak'] as const).map((m, i) => {
             const p = tempTagPos(f, m);

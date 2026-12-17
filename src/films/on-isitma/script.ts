@@ -41,7 +41,17 @@ export const B = {
   /** Sahne 6: porselen ↔ plastik, duvarın yakın kesiti. */
   mat: {start: at('etki'), heat: at('malzemeye'), exit: at('suyunuzun') - 14, end: at('suyunuzun') + 2},
   /** Sahne 7: ön ısıtma. */
-  fin: {start: at('suyunuzun') - 6, flow: at('suyunuzun') + 4, warmEnd: at('seramigi'), text: closing},
+  fin: {
+    start: at('suyunuzun') - 6,
+    flow: at('suyunuzun') + 12,
+    rinseEnd: at('suyunuzun') + 40,
+    carafeOut: at('suyunuzun') + 48,
+    grounds: at('suyunuzun') + 56,
+    push: at('paylasmamak') + 26,
+    pour: at('paylasmamak') + 48,
+    pull: at('onden') + 6,
+    text: closing,
+  },
   hook: {in: 0, landed: 0, out: at('soguk')},
 };
 
@@ -83,8 +93,12 @@ export const cues: Cue[] = [
     purpose: 'Ekipmanların adları.'},
   {id: 'material', kind: 'illustration', idea: 'malzeme', in: B.gear.end, landed: B.mat.heat + 40, out: B.mat.end,
     purpose: 'Porselen ↔ plastik: kalın ve ağır duvar ısıyı derine çeker; ince plastikte ısı sığ kalır, sıvı daha az serinler.'},
-  {id: 'fin', kind: 'illustration', idea: 'ön ısıtma', in: B.mat.end, landed: B.fin.warmEnd, out: total,
-    purpose: 'Ön ısıtma: boş V60\'tan geçen su iç yüzeyi önceden ısıtır.'},
+  {id: 'fin', kind: 'illustration', idea: 'ön ısıtma', in: B.mat.end, landed: B.fin.rinseEnd, out: B.fin.push,
+    purpose: 'Ön ısıtma eylemi: boş V60\'tan geçen su iç yüzeyi ısıtır, sürahiye akar ve atılır; sonra kahve konur.'},
+  {id: 'replay', kind: 'illustration', idea: 'ön ısıtma', in: B.fin.push, landed: B.fin.pour + 30, out: total,
+    purpose: 'Aynı döküş, bu kez ısıtılmış: Sahne 2\'nin kadrajı; duvar zaten ılık, sıvı az serinler (sıfır değil). Geri çekilişte demleme sürer.'},
+  {id: 'replay-tag', kind: 'data', idea: 'ön ısıtma', in: B.fin.push + 20, landed: B.fin.push + 32, out: B.fin.pull,
+    purpose: 'Sahne 2 ile aynı etiket: aynı ilk döküş olduğunu söyler.'},
   {id: 'closing', kind: 'statement', idea: 'ön ısıtma', ...closing, out: total, text: j(copy.closing), final: true,
     purpose: 'Sonuç: önce ısıtın.'},
 ];
