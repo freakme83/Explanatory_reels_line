@@ -2,7 +2,11 @@
 
 Kahve ekipmanını demlemeden önce neden ısıtırız? Hario V60 02 seramik dripper üzerinden ısı transferi → seramiğin
 kademeli ısınması → yatak sıcaklığı → ekstraksiyon kinetiği → fincandaki olası fark → genelleme.
-1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: **sessiz görüntü** (`npm run film -- on-isitma goruntu`); ses tasarımı (`ses.ts`) henüz yok.
+1080×1920, 30 fps, dış ses 40,3 sn; film ~42–43 sn (tam metin kullanıcı kararıyla korundu). Durum: görüntü + ses tasarımı (`npm run film -- on-isitma hepsi`); dinleme onayı bekliyor.
+
+Ses: gerçek su dökülmesi ve damlama (Freesound CC0), duvarın ısınması için alçak sıcak doku (döküşler ilerledikçe kısılır),
+çözünmede sıcak panel sık/tiz, serin panel seyrek/pes tıkırtı; kapanışta naylon gitar. Miks ölçümü: dış ses −16,8 LUFS,
+efekt veriyolu −28,9 LUFS (~12 LU altta), karışım tepesi −1,5 dBFS.
 
 ## Konsept
 Demleme suyunun ikinci işi: soğuk ekipmanı ısıtmak. Tek V60'ın döküş döküş ısınması izlenir; temsil sistemi V60'ın

@@ -72,6 +72,24 @@
       "origin": "https://freesound.org/people/baidonovan/sounds/187336/",
       "retrieved_via": "cdn.freesound.org HQ önizleme (mp3)",
       "file": "fs_187336_baidonovan.mp3"
+    },
+    {
+      "folder": "freesound-cc0",
+      "pack": "Pouring Water 1",
+      "author": "PixaPexelAudio",
+      "license": "CC0 1.0",
+      "origin": "https://freesound.org/people/PixaPexelAudio/sounds/676071/",
+      "retrieved_via": "cdn.freesound.org HQ önizleme (mp3)",
+      "file": "fs_676071_pixapexelaudio.mp3"
+    },
+    {
+      "folder": "freesound-cc0",
+      "pack": "drip coffee",
+      "author": "keweldog",
+      "license": "CC0 1.0",
+      "origin": "https://freesound.org/people/keweldog/sounds/181715/",
+      "retrieved_via": "cdn.freesound.org HQ önizleme (mp3)",
+      "file": "fs_181715_keweldog.mp3"
     }
   ],
   "not_included": [

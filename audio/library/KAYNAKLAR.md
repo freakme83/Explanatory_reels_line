@@ -38,3 +38,5 @@ dosyalarını taşıyan GitHub aynalarından alındı. Mixkit (CC0 değil, kendi
 | fs_517176_craigglenday.mp3 | Pouring a fizzy drink | craigglenday | freesound.org/s/517176 | Klip dökülmeleri |
 | fs_234620_squashy555.mp3 | pouring fizzy drink | squashy555 | freesound.org/s/234620 | Klip dökülmesi |
 | fs_187336_baidonovan.mp3 | Fizzing Carbonated Beverage | baidonovan | freesound.org/s/187336 | Yakın köpük; otobüs kapısının tıslaması |
+| fs_676071_pixapexelaudio.mp3 | Pouring Water 1 | PixaPexelAudio | freesound.org/s/676071 | Ön Isıtma: köpüksüz su dökülmesi (döküşler, ön ısıtma) |
+| fs_181715_keweldog.mp3 | drip coffee | keweldog | freesound.org/s/181715 | Ön Isıtma: sürahiye süzülme ve kahve damlası |
